@@ -1,0 +1,19 @@
+schema: spec-driven
+
+rules:
+  proposal:
+    - Link the approved issue. Keep one independently verifiable outcome per change.
+  specs:
+    - Start each scenario title with its stable issue criterion ID, such as HAR-1-AC01.
+    - Use exactly one GIVEN, one WHEN and one THEN per scenario. Split additional steps into separate scenarios.
+  tasks:
+    - Start with a failing test or reproducible validation failure for the requested behaviour.
+    - Include verification for each approved criterion.
+
+operations:
+  apply:
+    guidance:
+      - Ask in the issue about unresolved business rules before implementing them.
+  archive:
+    guidance:
+      - Archive only after human approval and merge. Validate the updated specifications.
