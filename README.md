@@ -24,7 +24,19 @@ bun run openspec new change example-change --preset engineering
 bun run openspec instructions specs --change example-change
 ```
 
-The preset guides proposal writing, BDD scenarios, test-first tasks and archiving. Strict validation checks OpenSpec structure. Reviewers currently check the one-Given, one-When, one-Then rule.
+## When requirements change
+
+Keep the issue short. Explain why the change matters, what users should see and how product will accept it. Put technical decisions in `design.md` and implementation steps in `tasks.md` on the ticket branch.
+
+| What changed?                                             | Next step                                                                                                      |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Implementation choice or extra test of approved behaviour | Update affected artifacts and tests. Continue work.                                                            |
+| Unclear or revised business rule                          | Keep the ticket In Progress. Pause affected work and ask product to approve the proposed wording in the issue. |
+| Independently useful additional outcome                   | Propose a separate ticket.                                                                                     |
+
+After approval, update the issue first. Carry the criterion IDs through the scenarios, tests and PR results. Link the approval in the PR. Reviewers verify this evidence and the single Given, When and Then per scenario. Strict OpenSpec validation checks structure.
+
+To see the instructions an agent receives during implementation, run `bun run openspec instructions apply --change example-change` in the consuming project.
 
 ## Changelog
 

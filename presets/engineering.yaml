@@ -3,17 +3,26 @@ schema: spec-driven
 rules:
   proposal:
     - Link the approved issue. Keep one independently verifiable outcome per change.
+    - Keep the issue in plain language. Describe why the change matters, what users should see and the agreed acceptance criteria.
+    - Plan the change on the ticket branch before implementation. Propose a separate ticket for independently useful new scope.
   specs:
     - Start each scenario title with its stable issue criterion ID, such as HAR-1-AC01.
     - Use exactly one GIVEN, one WHEN and one THEN per scenario. Split additional steps into separate scenarios.
+    - Flag gaps in approved behaviour on the issue before deciding an expected result.
+  design:
+    - Record technical decisions, contracts and trade-offs in design.md. Keep implementation steps in tasks.md.
   tasks:
     - Start with a failing test or reproducible validation failure for the requested behaviour.
-    - Include verification for each approved criterion.
+    - Trace tests to each approved criterion by ID. Include the relevant verification steps.
 
 operations:
   apply:
     guidance:
-      - Ask in the issue about unresolved business rules before implementing them.
+      - For technical changes or extra tests that preserve approved behaviour, update the affected artifacts and tests without another product review.
+      - If a business rule is unclear or a criterion changes, pause only the affected work. Keep the ticket In Progress. Ask a concise question in the issue and propose the revised wording.
+      - Wait for explicit product approval of that wording from an authorised decision maker. Never weaken a criterion to pass a failing test.
+      - After approval, record the decision in the issue and update its criteria first. Preserve existing IDs and assign fresh IDs to new criteria. Never reuse retired IDs.
+      - Update the OpenSpec scenarios and affected design or tasks, then the tests and implementation. Rerun checks and refresh the PR table with matching IDs, results and a link to the approval.
   archive:
     guidance:
       - Archive only after human approval and merge. Validate the updated specifications.
